@@ -19,7 +19,7 @@ button{font:inherit;cursor:pointer}.secondary{background:#263e49;color:var(--ink
 .side{display:flex;flex-direction:column;gap:14px}.mission{border-left:3px solid var(--yellow)}.objective{background:#203640;border:1px solid #3b5965;border-radius:10px;padding:11px;margin:9px 0}.objective strong{color:var(--cyan)}.objective p{margin:4px 0 0;font-size:15px}.info{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:13px}.info li{margin:4px 0}.truth{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}.truth th,.truth td{padding:6px 5px;text-align:center;border-bottom:1px solid #304954}.truth th{color:var(--muted)}.truth tr.current{background:#24404b}.truth td:last-child{font-weight:900;color:var(--yellow)}.truth tr.match td:last-child{color:var(--green)}
 .feedback{background:#20343e;color:var(--muted);border:1px solid #38535f;border-radius:10px;padding:11px;min-height:62px;font-size:13px}.feedback.good{border-color:#438765;color:#b9f4ce;background:#16372e}.feedback.bad{border-color:#945454;color:#ffc1c1;background:#3a2427}.stars{color:var(--yellow);font-size:20px;letter-spacing:3px}.progress{height:7px;background:#2c414b;border-radius:9px;overflow:hidden;margin:9px 0 5px}.progress span{display:block;height:100%;width:0;background:var(--cyan);transition:width .2s}
 details.wide{max-width:1544px;margin:0 auto 14px;width:calc(100% - clamp(24px,4vw,56px));background:var(--panel);border:1px solid #2b4652;border-radius:14px;overflow:hidden}details.wide>summary{cursor:pointer;list-style:none;padding:15px 18px;font-size:17px;font-weight:800;display:flex;justify-content:space-between;align-items:center}details.wide>summary::-webkit-details-marker{display:none}details.wide>summary:after{content:"＋";color:var(--cyan);font-size:20px}details.wide[open]>summary:after{content:"−"}.details-content{padding:0 18px 18px;border-top:1px solid #2b4652}.topic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:14px}.topic{background:#1b303a;border:1px solid #34515d;border-radius:10px;padding:12px}.topic.locked{opacity:.48}.topic h3{margin:0 0 5px;font-size:14px;color:var(--cyan)}.topic p{margin:0;color:var(--muted);font-size:12px}.topic .status{font-size:11px;color:var(--yellow);margin-top:8px}.library{margin-top:14px;border:1px solid #34515d;border-radius:11px;overflow:hidden}.library summary{padding:11px 13px;cursor:pointer;background:#1b303a;font-weight:700}.library-grid{padding:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}.gate-card{padding:10px;border:1px solid #34515d;border-radius:9px;background:#142630}.gate-card b{color:var(--cyan)}.gate-card p{margin:3px 0 0;color:var(--muted);font-size:12px}
-.economy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}.metric{background:#1b303a;border:1px solid #34515d;border-radius:10px;padding:12px}.metric small{color:var(--muted)}.metric strong{display:block;font-size:22px;color:var(--yellow)}.chartbox{background:#1b303a;border:1px solid #34515d;border-radius:10px;padding:12px;margin-top:12px}.chartbox h3{font-size:13px;margin:0 0 8px}.bars{height:110px;display:flex;align-items:end;gap:8px;border-bottom:1px solid #5b7781;padding:0 6px}.bar{flex:1;background:linear-gradient(#5bd8d0,#277f82);min-height:2px;border-radius:5px 5px 0 0;position:relative}.bar span{position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--muted)}.bar em{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--ink);font-style:normal}.legend{font-size:11px;color:var(--muted);margin-top:28px}
+.economy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}.metric{background:#1b303a;border:1px solid #34515d;border-radius:10px;padding:12px}.metric small{color:var(--muted)}.metric strong{display:block;font-size:22px;color:var(--yellow)}.chartbox{background:#1b303a;border:1px solid #34515d;border-radius:10px;padding:12px;margin-top:12px}.chartbox h3{font-size:13px;margin:0 0 8px}.bars{height:110px;display:flex;align-items:end;gap:8px;border-bottom:1px solid #5b7781;padding:0 6px}.bar{flex:1;background:linear-gradient(#5bd8d0,#277f82);min-height:2px;border-radius:5px 5px 0 0;position:relative}.bar span{position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--muted)}.bar em{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--ink);font-style:normal}.legend{font-size:11px;color:var(--muted);margin-top:10px}.linechart{width:100%;min-height:145px}.linechart svg{width:100%;height:145px;display:block;overflow:visible}.chart-grid{stroke:#38535f;stroke-width:1;stroke-dasharray:3 4}.chart-line{fill:none;stroke:var(--cyan);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.chart-dot{fill:var(--yellow);stroke:#142630;stroke-width:2}.chart-label{fill:var(--muted);font:10px system-ui}
 @media(max-width:950px){main{grid-template-columns:1fr}.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.side .mission{grid-column:1/-1}}
 @media(max-width:600px){header{align-items:flex-start}.timer{padding:7px 10px}.timer strong{font-size:19px}.side{display:flex}.economy-grid{grid-template-columns:1fr}.board-head{align-items:flex-start}#circuit{min-height:300px}}
 </style></head>
@@ -54,13 +54,13 @@ details.wide{max-width:1544px;margin:0 auto 14px;width:calc(100% - clamp(24px,4v
 </div></details></div></details>
 <details class="wide"><summary>Laboratori de debug <span class="sub">Economia de recursos i evolució de la partida</span></summary><div class="details-content">
  <div class="economy-grid"><div class="metric"><small>Recursos disponibles</small><strong id="resourceMetric">8</strong></div><div class="metric"><small>Portes col·locades</small><strong id="gateMetric">0</strong></div><div class="metric"><small>Estrelles actuals</small><strong id="starMetric">0 / 3</strong></div></div>
- <div class="chartbox"><h3>Consum de recursos · inventari i portes a placa</h3><div class="bars" id="resourceChart"></div><div class="legend">Cada porta col·locada consumeix una unitat. En retirar-la, es recupera al rebost.</div></div>
- <div class="chartbox"><h3>Activitat de la missió · canvis al circuit</h3><div class="bars" id="activityChart"></div><div class="legend">Mostra les últimes accions de construcció, connexió i modificació.</div></div>
+ <div class="chartbox"><h3>Consum de recursos · inventari i portes a placa</h3><div id="resourceChart" class="linechart"></div><div class="legend">Consum net acumulat de recursos després de cada acció. Retirar una porta redueix el consum perquè recuperes el component.</div></div>
+ <div class="chartbox"><h3>Combinacions correctes · en funció de les accions</h3><div id="correctChart" class="linechart"></div><div class="legend">Nombre de files de la taula de veritat que coincideixen amb la funció objectiu després de cada acció.</div></div>
  <p class="sub">Economia implementada segons el disseny: l’inventari inicial és la font de components; col·locar portes és el consum; retirar-les recupera recursos. La qualitat de la solució es tradueix en 0–3 estrelles.</p>
 </div></details>
 <script>
 const NS='http://www.w3.org/2000/svg', svg=document.getElementById('circuit');
-const state={nodes:[],wires:[],next:1,resources:8,initial:8,selected:null,elapsed:0,actions:[],correct:0,started:Date.now()};
+const state={nodes:[],wires:[],next:1,resources:8,initial:8,selected:null,elapsed:0,actions:[],correct:0,history:[{action:0,used:0,correct:0}],started:Date.now()};
 const inputs=[{id:'A',x:75,y:105,label:'A · MOV'},{id:'B',x:75,y:220,label:'B · PORTA'},{id:'C',x:75,y:335,label:'C · FINESTRA'}];
 const output={id:'OUT',x:820,y:220};
 const inventory={AND:2,OR:2,NOT:2,NAND:2,NOR:2,XOR:2};
@@ -77,30 +77,177 @@ function expected(a,b,c){return a&(b|c)}
 function render(){
  $('fixed').innerHTML='';$('gates').innerHTML='';$('wires').innerHTML='';$('overlay').innerHTML='';
  const wireLayer=$('wires');
- state.wires.forEach((w,i)=>{let from=getNode(w.from),to=getNode(w.to);if(!from||!to)return;let p1=getPinPos(from,'out'),p2=getPinPos(to,w.pin);let mid=(p1.x+p2.x)/2;let d=`M${p1.x} ${p1.y} H${mid} V${p2.y} H${p2.x}`;el('path',{d,class:'wire'+(state.selected===i?' selected':'')},wireLayer).addEventListener('click',()=>{state.wires.splice(i,1);state.selected=null;changed('Has eliminat una connexió.');});});
- inputs.forEach(n=>{let g=el('g',{},$('fixed'));el('rect',{x:n.x-47,y:n.y-24,width:94,height:48,rx:9,class:'nodebox'},g);text(g,n.x,n.y-3,n.label,'svglabel');let v=state.inputState?.[n.id]||0;text(g,n.x,n.y+15,`BIT ${v}`,'svgvalue');let toggle=el('g',{class:'svgbutton'},g);el('rect',{x:n.x-32,y:n.y+29,width:64,height:23,rx:6},toggle);text(toggle,n.x,n.y+45,v?'1 · ON':'0 · OFF','svgsmall');toggle.addEventListener('click',()=>{state.inputState=state.inputState||{A:0,B:0,C:0};state.inputState[n.id]=1-v;changed(`Entrada ${n.id} modificada a ${1-v}.`)});let pin=el('circle',{cx:n.x+47,cy:n.y,r:7,class:'pin','data-from':n.id},g);pin.addEventListener('click',()=>selectSource(n.id));});
- let og=el('g',{},$('fixed'));el('rect',{x:output.x-47,y:output.y-27,width:94,height:54,rx:10,class:'nodebox'},og);text(og,output.x,output.y-4,'ALARMA','svglabel');text(og,output.x,output.y+16,'SORTIDA F','svgsmall');el('circle',{cx:output.x-47,cy:output.y,r:7,class:'pin','data-to':'OUT'},og).addEventListener('click',()=>selectTarget('OUT','in1'));
- state.nodes.forEach(n=>{let g=el('g',{class:'gate-node','data-id':n.id},$('gates'));let rect=el('rect',{x:n.x-55,y:n.y-34,width:110,height:68,rx:12,class:'gatebox'},g);text(g,n.x,n.y-4,n.type,'svglabel');text(g,n.x,n.y+17,n.id,'svgsmall');let ins=n.type==='NOT'?['in1']:['in1','in2'];ins.forEach((p,i)=>{let y=n.y+(ins.length===1?0:(i===0?-17:17));el('circle',{cx:n.x-55,cy:y,r:7,class:'pin'},g).addEventListener('click',()=>selectTarget(n.id,p));});el('circle',{cx:n.x+55,cy:n.y,r:7,class:'pin'},g).addEventListener('click',()=>selectSource(n.id));g.addEventListener('pointerdown',e=>startMove(e,n));g.addEventListener('dblclick',()=>removeGate(n.id));});
+ state.wires.forEach((w,i)=>{let from=getNode(w.from),to=getNode(w.to);if(!from||!to)return;let p1=getPinPos(from,'out'),p2=getPinPos(to,w.pin);let mid=(p1.x+p2.x)/2;let d=`M${p1.x} ${p1.y} H${mid} V${p2.y} H${p2.x}`;let visible=el('path',{d,class:'wire'+(state.selected===i?' selected':'')},wireLayer);let hit=el('path',{d,fill:'none',stroke:'transparent','stroke-width':18,'pointer-events':'stroke'},wireLayer);hit.style.cursor='pointer';hit.addEventListener('click',()=>{state.wires.splice(i,1);state.selected=null;changed('Has eliminat una connexió.');});});
+ inputs.forEach(n=>{let g=el('g',{},$('fixed'));el('rect',{x:n.x-47,y:n.y-24,width:94,height:48,rx:9,class:'nodebox'},g);text(g,n.x,n.y-3,n.label,'svglabel');let v=state.inputState?.[n.id]||0;text(g,n.x,n.y+15,`BIT ${v}`,'svgvalue');let toggle=el('g',{class:'svgbutton'},g);el('rect',{x:n.x-32,y:n.y+29,width:64,height:23,rx:6},toggle);text(toggle,n.x,n.y+45,v?'1 · ON':'0 · OFF','svgsmall');toggle.addEventListener('click',()=>{state.inputState=state.inputState||{A:0,B:0,C:0};state.inputState[n.id]=1-v;changed(`Entrada ${n.id} modificada a ${1-v}.`)});let pin=el('circle',{cx:n.x+47,cy:n.y,r:7,class:'pin','data-pin-role':'source','data-node':n.id},g);});
+ let og=el('g',{},$('fixed'));el('rect',{x:output.x-47,y:output.y-27,width:94,height:54,rx:10,class:'nodebox'},og);text(og,output.x,output.y-4,'ALARMA','svglabel');text(og,output.x,output.y+16,'SORTIDA F','svgsmall');el('circle',{cx:output.x-47,cy:output.y,r:7,class:'pin','data-pin-role':'target','data-node':'OUT','data-pin':'in1'},og);
+ state.nodes.forEach(n=>{let g=el('g',{class:'gate-node','data-id':n.id},$('gates'));let rect=el('rect',{x:n.x-55,y:n.y-34,width:110,height:68,rx:12,class:'gatebox'},g);text(g,n.x,n.y-4,n.type,'svglabel');text(g,n.x,n.y+17,n.id,'svgsmall');let ins=n.type==='NOT'?['in1']:['in1','in2'];ins.forEach((p,i)=>{let y=n.y+(ins.length===1?0:(i===0?-17:17));el('circle',{cx:n.x-55,cy:y,r:7,class:'pin','data-pin-role':'target','data-node':n.id,'data-pin':p},g);});el('circle',{cx:n.x+55,cy:n.y,r:7,class:'pin','data-pin-role':'source','data-node':n.id},g);g.addEventListener('pointerdown',e=>startMove(e,n));});
  $('budgetLabel').textContent=`Recursos: ${state.resources}/${state.initial}`;$('resourceMetric').textContent=state.resources;$('gateMetric').textContent=state.nodes.length;
  renderTable();renderEconomy();
 }
 function selectSource(id){state.selected={from:id};$('result').textContent=`Sortida ${id} seleccionada. Ara tria un terminal d’entrada.`;renderSelection()}
 function selectTarget(id,pin){if(!state.selected){$('result').textContent='Selecciona primer un terminal de sortida.';return}if(state.selected.from===id){state.selected=null;render();return}state.wires=state.wires.filter(w=>!(w.to===id&&w.pin===pin));state.wires.push({from:state.selected.from,to:id,pin});state.selected=null;changed('Connexió creada. La simulació s’ha actualitzat.')}
 function renderSelection(){render()}
-function startMove(e,n){if(e.target.classList.contains('pin'))return;e.preventDefault();let p=point(e);let dx=p.x-n.x,dy=p.y-n.y;function move(ev){let q=point(ev);n.x=Math.max(150,Math.min(750,q.x-dx));n.y=Math.max(55,Math.min(390,q.y-dy));render()}function up(){svg.removeEventListener('pointermove',move);svg.removeEventListener('pointerup',up);changed('Porta moguda a la placa.')}svg.addEventListener('pointermove',move);svg.addEventListener('pointerup',up,{once:true})}
+function startMove(e,n){
+ if(e.target.classList.contains('pin'))return;
+ e.preventDefault();e.stopPropagation();
+ let p=point(e),dx=p.x-n.x,dy=p.y-n.y,moved=false;
+ function move(ev){let q=point(ev);if(Math.hypot(q.x-p.x,q.y-p.y)>4)moved=true;if(moved){n.x=Math.max(150,Math.min(750,q.x-dx));n.y=Math.max(55,Math.min(390,q.y-dy));render()}}
+ function up(){svg.removeEventListener('pointermove',move);svg.removeEventListener('pointerup',up);if(!moved)removeGate(n.id);else changed('Porta moguda a la placa.')}
+ svg.addEventListener('pointermove',move);svg.addEventListener('pointerup',up,{once:true});
+}
 function point(e){let r=svg.getBoundingClientRect();return{x:(e.clientX-r.left)*900/r.width,y:(e.clientY-r.top)*440/r.height}}
 function addGate(type,x=450,y=220){if(state.resources<=0||inventory[type]<=0){$('result').textContent='No queden unitats d’aquest component a l’inventari.';return}let n={id:'G'+state.next++,type,x,y};state.nodes.push(n);state.resources--;inventory[type]--;changed(`Porta ${type} incorporada a la placa.`)}
 function removeGate(id){let n=state.nodes.find(n=>n.id===id);if(!n)return;state.nodes=state.nodes.filter(n=>n.id!==id);state.wires=state.wires.filter(w=>w.from!==id&&w.to!==id);state.resources++;inventory[n.type]++;changed(`Porta ${n.type} retirada. Recurs recuperat.`)}
+
+let connectionDrag = null;
+
+svg.addEventListener('pointerdown', e => {
+  const pin = e.target.closest('[data-pin-role="source"]');
+  if (!pin) return;
+
+  e.preventDefault();
+  e.stopPropagation();
+
+  const from = pin.dataset.node;
+  const start = point(e);
+
+  connectionDrag = { from };
+
+  const temp = $('overlay');
+  temp.innerHTML = '';
+
+  const path = el('path', {
+    d: `M${start.x} ${start.y} L${start.x} ${start.y}`,
+    class: 'wire live',
+    'pointer-events': 'none'
+  }, temp);
+
+  svg.setPointerCapture(e.pointerId);
+
+  function move(ev) {
+    const p = point(ev);
+
+    path.setAttribute(
+      'd',
+      `M${start.x} ${start.y} L${p.x} ${p.y}`
+    );
+
+    // Ressaltar el terminal de destí més proper
+    svg.querySelectorAll('[data-pin-role="target"]').forEach(pin => {
+      pin.style.fill = '#f4c95d';
+    });
+
+    const targets = [
+      ...svg.querySelectorAll('[data-pin-role="target"]')
+    ];
+
+    targets.forEach(target => {
+      const r = target.getBoundingClientRect();
+      const cx = r.left + r.width / 2;
+      const cy = r.top + r.height / 2;
+
+      if (Math.hypot(ev.clientX - cx, ev.clientY - cy) < 25) {
+        target.style.fill = '#80dfa1';
+      }
+    });
+  }
+
+  function up(ev) {
+    svg.removeEventListener('pointermove', move);
+    svg.removeEventListener('pointerup', up);
+    svg.removeEventListener('pointercancel', cancel);
+
+    const targets = [
+      ...svg.querySelectorAll('[data-pin-role="target"]')
+    ];
+
+    let target = null;
+    let minDistance = Infinity;
+
+    targets.forEach(pin => {
+      const r = pin.getBoundingClientRect();
+
+      const cx = r.left + r.width / 2;
+      const cy = r.top + r.height / 2;
+
+      const distance = Math.hypot(
+        ev.clientX - cx,
+        ev.clientY - cy
+      );
+
+      if (distance < minDistance) {
+        minDistance = distance;
+        target = pin;
+      }
+    });
+
+    temp.innerHTML = '';
+    connectionDrag = null;
+
+    if (target && minDistance < 25) {
+      const to = target.dataset.node;
+      const pinName = target.dataset.pin || 'in1';
+
+      if (to !== from) {
+        state.wires = state.wires.filter(
+          w => !(w.to === to && w.pin === pinName)
+        );
+
+        state.wires.push({
+          from,
+          to,
+          pin: pinName
+        });
+
+        changed('Connexió creada correctament.');
+        return;
+      }
+    }
+
+    render();
+  }
+
+  function cancel() {
+    svg.removeEventListener('pointermove', move);
+    svg.removeEventListener('pointerup', up);
+    svg.removeEventListener('pointercancel', cancel);
+
+    temp.innerHTML = '';
+    connectionDrag = null;
+    render();
+  }
+
+  svg.addEventListener('pointermove', move);
+  svg.addEventListener('pointerup', up);
+  svg.addEventListener('pointercancel', cancel);
+});
+
 $('inventory').querySelectorAll('.part').forEach(p=>{p.addEventListener('dragstart',e=>e.dataTransfer.setData('text/plain',p.dataset.gate));});
 svg.addEventListener('dragover',e=>e.preventDefault());svg.addEventListener('drop',e=>{e.preventDefault();let type=e.dataTransfer.getData('text/plain');if(type){let p=point(e);addGate(type,p.x,p.y)}});
-function changed(msg){state.actions.push(msg);if(state.actions.length>8)state.actions.shift();render();evaluate(msg);updateTimer()}
+function changed(msg){state.actions.push(msg);render();evaluate(msg);state.history.push({action:state.history.length,used:state.initial-state.resources,correct:state.correct});renderEconomy();updateTimer()}
 function renderTable(){let body=$('truthTable').querySelector('tbody');body.innerHTML='';let correct=0;for(let a=0;a<2;a++)for(let b=0;b<2;b++)for(let c=0;c<2;c++){let actual=circuitOut(a,b,c),target=expected(a,b,c),tr=document.createElement('tr');if(a===(state.inputState?.A||0)&&b===(state.inputState?.B||0)&&c===(state.inputState?.C||0))tr.classList.add('current');if(actual===target){correct++;tr.classList.add('match')}[a,b,c,actual,target].forEach(v=>{let td=document.createElement('td');td.textContent=v;tr.appendChild(td)});body.appendChild(tr)}state.correct=correct;$('progressBar').style.width=(correct/8*100)+'%';$('progressText').textContent=`${correct} de 8 combinacions correctes`}
 function evaluate(msg=''){let c=state.correct,n=state.nodes.length,stars=0;let wired=state.wires.length>0;if(c===8&&wired){stars=n<=2?3:n<=3?2:1;$('result').className='feedback good';$('result').textContent='Missió superada! Les 8 combinacions coincideixen amb la funció objectiu. '+(n<=2?'Has trobat una solució òptima.':'El circuit funciona; encara pots optimitzar el nombre de portes.')}else{$('result').className='feedback '+(wired?'bad':'');$('result').textContent=msg+(wired?` Verificació automàtica: ${c}/8 combinacions correctes. Revisa les connexions o les portes.`:' Encara no hi ha cap connexió completa amb la sortida.')} $('stars').textContent='★'.repeat(stars)+'☆'.repeat(3-stars);$('scoreText').textContent=stars?`${stars} estrella/es · ${n} portes utilitzades · ${c}/8 combinacions correctes`:`${c}/8 combinacions correctes · ${n} portes utilitzades`;$('starMetric').textContent=stars+' / 3'}
-function renderEconomy(){let chart=$('resourceChart');chart.innerHTML='';let used=state.initial-state.resources;[['Inventari',state.resources],['A placa',used]].forEach(([label,v])=>{let b=document.createElement('div');b.className='bar';b.style.height=(v/state.initial*100)+'%';let em=document.createElement('em');em.textContent=v;b.appendChild(em);let s=document.createElement('span');s.textContent=label;b.appendChild(s);chart.appendChild(b)});let ac=$('activityChart');ac.innerHTML='';let actions=state.actions.slice(-6);if(!actions.length)actions=['Inici'];actions.forEach((a,i)=>{let b=document.createElement('div');b.className='bar';b.style.height=(35+i*10)+'%';let em=document.createElement('em');em.textContent=i+1;b.appendChild(em);let s=document.createElement('span');s.textContent=['Inici','Acció'][i===0?0:1];b.appendChild(s);ac.appendChild(b)})}
+function drawLineChart(host, key, maxValue, suffix){
+ const data=state.history;const w=640,h=145,left=30,right=12,top=12,bottom=25,plotW=w-left-right,plotH=h-top-bottom;
+ const maxX=Math.max(1,data.length-1),maxY=Math.max(1,maxValue);
+ const x=i=>left+(i/maxX)*plotW,y=v=>top+plotH-(v/maxY)*plotH;
+ let html=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Gràfic de ${suffix} en funció de les accions">`;
+ for(let i=0;i<=4;i++){let yy=top+i*plotH/4,val=Math.round(maxY*(4-i)/4);html+=`<line x1="${left}" y1="${yy}" x2="${w-right}" y2="${yy}" class="chart-grid"/><text x="${left-7}" y="${yy+3}" text-anchor="end" class="chart-label">${val}</text>`}
+ const pts=data.map((d,i)=>`${x(i)},${y(d[key])}`).join(' ');
+ html+=`<polyline points="${pts}" class="chart-line"/>`;
+ data.forEach((d,i)=>{html+=`<circle cx="${x(i)}" cy="${y(d[key])}" r="4" class="chart-dot"><title>Acció ${d.action}: ${d[key]} ${suffix}</title></circle>`});
+ html+=`<text x="${left}" y="${h-5}" class="chart-label">0</text><text x="${w-right}" y="${h-5}" text-anchor="end" class="chart-label">${data.length-1} accions</text></svg>`;
+ host.innerHTML=html;
+}
+function renderEconomy(){
+ drawLineChart($('resourceChart'),'used',state.initial,'recursos consumits');
+ drawLineChart($('correctChart'),'correct',8,'combinacions correctes');
+ $('resourceMetric').textContent=state.resources;$('gateMetric').textContent=state.nodes.length;
+}
 function updateTimer(){state.elapsed=Math.floor((Date.now()-state.started)/1000);let m=String(Math.floor(state.elapsed/60)).padStart(2,'0'),s=String(state.elapsed%60).padStart(2,'0');$('timer').textContent=m+':'+s;unlockTopics()}
 const topics=[['T01','Àlgebra de Boole','Definició d’àlgebra de Boole i postulats de Huntington.',0],['T02','Funcions lògiques i taules de veritat','Operacions NOT, AND i OR. Taules de veritat.',30],['T03','Formes estàndard i canòniques','Mintermes, maxtermes, SOP i POS.',60],['T04','Portes lògiques i suficiència funcional','Portes NOT, AND, OR, NAND i NOR.',90],['T05','Simplificació de funcions lògiques','Mapes de Karnaugh i agrupació de cel·les adjacents.',150],['T06','Anàlisi i disseny de circuits combinacionals','Obtenció i anàlisi de circuits a partir de funcions.',210],['T07','Blocs aritmètics: sumadors','Funcionament i disseny de circuits sumadors.',300],['T08','Comparadors','Comparació de nombres binaris.',390],['T09','Codificadors i descodificadors','Transformació entre representacions binàries.',480],['T10','Multiplexors i demultiplexors','Selecció i distribució de dades.',570],['T11','Unitats aritmètiques i lògiques (ALU)','Operacions aritmètiques i lògiques integrades.',660]];
 function unlockTopics(){let host=$('topics');if(host.dataset.ready){refreshTopics();return}host.dataset.ready='1';topics.forEach(([id,name,desc,time])=>{let d=document.createElement('article');d.className='topic';d.dataset.time=time;d.innerHTML=`<h3>${id} · ${name}</h3><p>${desc}</p><div class="status"></div>`;host.appendChild(d)});refreshTopics()}
 function refreshTopics(){document.querySelectorAll('.topic').forEach(t=>{let unlocked=state.elapsed>=Number(t.dataset.time);t.classList.toggle('locked',!unlocked);t.querySelector('.status').textContent=unlocked?'✓ Desbloquejat':'🔒 Disponible en '+Math.max(0,Number(t.dataset.time)-state.elapsed)+' s'})}
-$('resetBtn').addEventListener('click',()=>{state.nodes=[];state.wires=[];state.resources=8;state.next=1;state.selected=null;state.inputState={A:0,B:0,C:0};Object.keys(inventory).forEach(k=>inventory[k]=2);state.actions=[];changed('Placa reiniciada. Arrossega portes de l’inventari per començar.')});
+$('resetBtn').addEventListener('click',()=>{state.nodes=[];state.wires=[];state.resources=8;state.next=1;state.selected=null;state.inputState={A:0,B:0,C:0};Object.keys(inventory).forEach(k=>inventory[k]=2);state.actions=[];state.history=[{action:0,used:0,correct:0}];changed('Placa reiniciada. Arrossega portes de l’inventari per començar.')});
 state.inputState={A:0,B:0,C:0};unlockTopics();render();evaluate();setInterval(updateTimer,1000);
 </script></body></html>
