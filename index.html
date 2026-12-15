@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratori lògic · Reparació del sistema d'alarma</title>
+<style>
+:root{
+  --bg:#101820;--panel:#182630;--panel2:#203440;--ink:#eef5f7;--muted:#a9bdc6;
+  --line:#42606e;--cyan:#59d5d0;--yellow:#f4c95d;--red:#ff7777;--green:#80dfa1;
+}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:24px clamp(16px,4vw,48px) 18px;border-bottom:1px solid #29404b;background:#14212a}
+.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+h1{font-size:clamp(24px,4vw,36px);line-height:1.1;margin:7px 0}
+header p{color:var(--muted);max-width:760px;margin:8px 0 0}
+main{max-width:1180px;margin:auto;padding:22px clamp(14px,3vw,32px) 48px;display:grid;grid-template-columns:minmax(0,1.65fr) minmax(270px,.8fr);gap:18px}
+.panel{background:var(--panel);border:1px solid #2b4652;border-radius:16px;padding:18px;min-width:0}
+.panel h2{font-size:17px;margin:0 0 12px}.sub{color:var(--muted);font-size:13px;margin-top:-5px}
+.board{background:#13232c;border:1px solid #34515d;border-radius:13px;padding:14px;overflow:hidden}
+.board-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;color:var(--muted);font-size:12px}
+.live{display:flex;align-items:center;gap:7px}.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 12px #80dfa1}
+svg{display:block;width:100%;height:auto;min-height:250px}
+.wire{stroke:#587482;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.wire.active{stroke:var(--cyan);stroke-width:4}
+.node{fill:#13232c;stroke:#8da9b4;stroke-width:2}
+.gate{fill:#233d49;stroke:#75a4b4;stroke-width:2}
+.gate.bad{stroke:var(--red)} .gate.good{stroke:var(--green)}
+.svg-label{fill:#eaf3f5;font: bold 13px system-ui}.svg-small{fill:#a9bdc6;font:11px system-ui}
+.svg-state{fill:var(--yellow);font:bold 12px system-ui}
+.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.sensor{background:var(--panel2);border:1px solid #35515e;border-radius:11px;padding:10px}
+.sensor label{display:block;color:var(--muted);font-size:12px;margin-bottom:7px}
+.toggle{width:100%;border:1px solid #57717d;border-radius:8px;background:#172832;color:var(--ink);padding:8px;cursor:pointer;font-weight:800}
+.toggle.on{background:#174d4a;border-color:var(--cyan);color:#baf9f0}
+.gate-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.gate-controls label{font-size:12px;color:var(--muted);display:block;margin-bottom:5px}
+select,button{font:inherit}
+select{width:100%;background:#10212a;color:var(--ink);border:1px solid #4a6875;border-radius:8px;padding:9px}
+button.primary{background:var(--cyan);color:#102328;border:0;border-radius:9px;padding:10px 14px;font-weight:850;cursor:pointer}
+button.secondary{background:#263e49;color:var(--ink);border:1px solid #496572;border-radius:9px;padding:9px 12px;cursor:pointer}
+button:focus-visible,select:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+.result{margin-top:12px;border-radius:10px;padding:11px 12px;background:#20343e;color:var(--muted);min-height:46px}
+.result.good{border:1px solid #438765;color:#b9f4ce;background:#16372e}
+.result.bad{border:1px solid #945454;color:#ffc1c1;background:#3a2427}
+.info-list{margin:0;padding-left:18px;color:var(--muted)}.info-list li{margin:7px 0}
+.gate-card{padding:11px;border:1px solid #34515d;border-radius:10px;background:#142630;margin:8px 0}
+.gate-card strong{color:var(--cyan)}.gate-card p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.truth{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+.truth th,.truth td{padding:7px 8px;text-align:center;border-bottom:1px solid #304954}
+.truth th{color:var(--muted);font-weight:700}.truth tr.current{background:#24404b}
+.truth td:last-child{font-weight:900;color:var(--yellow)}
+.progress{height:7px;background:#2c414b;border-radius:9px;overflow:hidden;margin:9px 0 14px}.progress span{display:block;height:100%;width:0;background:var(--cyan);transition:width .25s}
+.small{font-size:12px;color:var(--muted)}
+@media(max-width:850px){main{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr;gap:14px}}
+@media(max-width:560px){.side{display:block}.controls{gap:6px}.sensor{padding:8px}.gate-controls{grid-template-columns:1fr}svg{min-height:190px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Estructura i tecnologia de computadors · T04</div>
+  <h1>Repara el circuit de l’alarma</h1>
+  <p>El laboratori necessita una alarma que s’activi quan hi ha moviment i, a més, la porta o la finestra està oberta. Tria les portes lògiques, connecta la funció i comprova el circuit.</p>
+</header>
+<main>
+<section class="panel">
+  <h2>Placa de circuit</h2>
+  <p class="sub">Canvia les portes dels dos blocs i prova diferents combinacions dels sensors.</p>
+  <div class="board">
+    <div class="board-top"><span>PLACA · ALARMA_LAB_01</span><span class="live"><i class="dot"></i> SIMULADOR ACTIU</span></div>
+    <svg viewBox="0 0 760 310" role="img" aria-label="Esquema del circuit amb tres entrades, dues portes lògiques i una sortida d'alarma">
+      <path id="wireB" class="wire" d="M92 137 H190 V111 H278"/>
+      <path id="wireC" class="wire" d="M92 225 H190 V151 H278"/>
+      <path id="wireG1" class="wire" d="M390 131 H480 V105 H540"/>
+      <path id="wireA" class="wire" d="M92 49 H480 V155 H540"/>
+      <path id="wireOut" class="wire" d="M652 130 H698"/>
+      <circle class="node" cx="92" cy="49" r="6"/><circle class="node" cx="92" cy="137" r="6"/><circle class="node" cx="92" cy="225" r="6"/>
+      <rect x="14" y="29" width="78" height="40" rx="8" fill="#263e49" stroke="#688592"/>
+      <rect x="14" y="117" width="78" height="40" rx="8" fill="#263e49" stroke="#688592"/>
+      <rect x="14" y="205" width="78" height="40" rx="8" fill="#263e49" stroke="#688592"/>
+      <text x="53" y="54" text-anchor="middle" class="svg-label">A · MOV</text>
+      <text x="53" y="142" text-anchor="middle" class="svg-label">B · PORTA</text>
+      <text x="53" y="230" text-anchor="middle" class="svg-label">C · FINESTRA</text>
+      <rect id="gate1shape" class="gate" x="278" y="91" width="112" height="80" rx="15"/>
+      <text id="gate1name" x="334" y="125" text-anchor="middle" class="svg-label">OR</text>
+      <text x="334" y="145" text-anchor="middle" class="svg-small">PORTA 1</text>
+      <rect id="gate2shape" class="gate" x="540" y="91" width="112" height="80" rx="15"/>
+      <text id="gate2name" x="596" y="125" text-anchor="middle" class="svg-label">AND</text>
+      <text x="596" y="145" text-anchor="middle" class="svg-small">PORTA 2</text>
+      <circle id="alarm" cx="716" cy="130" r="17" fill="#4a3435" stroke="#ff7777" stroke-width="3"/>
+      <text x="716" y="166" text-anchor="middle" class="svg-small">ALARMA</text>
+      <text x="190" y="95" class="svg-small">B, C</text><text x="481" y="91" class="svg-small">A, G1</text>
+      <text id="aVal" x="53" y="17" text-anchor="middle" class="svg-state">0</text>
+      <text id="bVal" x="53" y="105" text-anchor="middle" class="svg-state">0</text>
+      <text id="cVal" x="53" y="193" text-anchor="middle" class="svg-state">0</text>
+      <text id="g1Val" x="334" y="190" text-anchor="middle" class="svg-state">G1 = 0</text>
+      <text id="outVal" x="716" y="204" text-anchor="middle" class="svg-state">SORTIDA = 0</text>
+    </svg>
+    <div class="controls">
+      <div class="sensor"><label for="aToggle">A · Moviment</label><button class="toggle" id="aToggle" aria-pressed="false">0 · INACTIU</button></div>
+      <div class="sensor"><label for="bToggle">B · Porta oberta</label><button class="toggle" id="bToggle" aria-pressed="false">0 · TANCADA</button></div>
+      <div class="sensor"><label for="cToggle">C · Finestra oberta</label><button class="toggle" id="cToggle" aria-pressed="false">0 · TANCADA</button></div>
+    </div>
+    <div class="gate-controls">
+      <div><label for="gate1">Porta 1 · combina B i C</label><select id="gate1"><option>OR</option><option>AND</option><option>NAND</option><option>NOR</option><option>XOR</option></select></div>
+      <div><label for="gate2">Porta 2 · combina A i G1</label><select id="gate2"><option>AND</option><option>OR</option><option>NAND</option><option>NOR</option><option>XOR</option></select></div>
+    </div>
+    <div class="actions">
+      <button class="primary" id="testBtn">Comprova el circuit</button>
+      <button class="secondary" id="truthBtn">Prova les 8 combinacions</button>
+      <button class="secondary" id="resetBtn">Reinicia</button>
+    </div>
+    <div id="result" class="result" aria-live="polite">Objectiu: F = A AND (B OR C). Configura les portes i comprova el comportament.</div>
+  </div>
+</section>
+<aside class="side">
+  <section class="panel">
+    <h2>Objectiu de la missió</h2>
+    <p>Activa l’alarma només quan hi ha moviment i almenys un accés obert.</p>
+    <div class="gate-card"><strong>Funció esperada</strong><p>F = A · (B + C)</p></div>
+    <ul class="info-list">
+      <li><b>A</b>: sensor de moviment actiu.</li>
+      <li><b>B</b>: porta oberta.</li>
+      <li><b>C</b>: finestra oberta.</li>
+      <li><b>F</b>: sortida de l’alarma.</li>
+    </ul>
+    <div class="progress"><span id="progressBar"></span></div>
+    <div class="small" id="progressText">0 de 8 combinacions verificades</div>
+  </section>
+  <section class="panel">
+    <h2>Biblioteca de portes</h2>
+    <div class="gate-card"><strong>AND · I</strong><p>La sortida és 1 si totes les entrades són 1.</p></div>
+    <div class="gate-card"><strong>OR · O</strong><p>La sortida és 1 si almenys una entrada és 1.</p></div>
+    <div class="gate-card"><strong>NOT · NO</strong><p>Inverteix el valor: 0 → 1 i 1 → 0.</p></div>
+    <div class="gate-card"><strong>NAND / NOR</strong><p>Són les sortides negades d’AND i OR. Permeten implementar funcions només amb aquest tipus de porta.</p></div>
+    <div class="gate-card"><strong>XOR · O exclusiva</strong><p>La sortida és 1 quan les entrades són diferents.</p></div>
+  </section>
+  <section class="panel">
+    <h2>Taula de verificació</h2>
+    <p class="sub">Resultat actual del circuit davant de totes les entrades.</p>
+    <table class="truth" id="truthTable">
+      <thead><tr><th>A</th><th>B</th><th>C</th><th>F circuit</th><th>F obj.</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+</aside>
+</main>
+<script>
+const state={A:0,B:0,C:0,checked:0};
+const $=id=>document.getElementById(id);
+function gate(type,x,y){
+  switch(type){
+    case 'AND': return x&y;
+    case 'OR': return x|y;
+    case 'NAND': return 1-(x&y);
+    case 'NOR': return 1-(x|y);
+    case 'XOR': return x^y;
+    default:return 0;
+  }
+}
+function calculate(a,b,c){
+  const g1=gate($('gate1').value,b,c);
+  const out=gate($('gate2').value,a,g1);
+  return {g1,out};
+}
+function expected(a,b,c){return a & (b|c)}
+function paint(){
+  ['A','B','C'].forEach(k=>{
+    const btn=$(k.toLowerCase()+'Toggle'), labels={A:['0 · INACTIU','1 · MOVIMENT'],B:['0 · TANCADA','1 · OBERTA'],C:['0 · TANCADA','1 · OBERTA']};
+    btn.textContent=labels[k][state[k]];btn.classList.toggle('on',!!state[k]);btn.setAttribute('aria-pressed',String(!!state[k]));
+    $(k.toLowerCase()+'Val').textContent=state[k];
+  });
+  const {g1,out}=calculate(state.A,state.B,state.C);
+  $('gate1name').textContent=$('gate1').value;$('gate2name').textContent=$('gate2').value;
+  $('g1Val').textContent='G1 = '+g1;$('outVal').textContent='SORTIDA = '+out;
+  $('alarm').setAttribute('fill',out?'#f4c95d':'#4a3435');
+  $('alarm').setAttribute('stroke',out?'#f4c95d':'#ff7777');
+  ['wireA','wireB','wireC','wireG1','wireOut'].forEach(id=>$(id).classList.toggle('active',!!out));
+  renderTable();
+}
+function renderTable(){
+  const body=$('truthTable').querySelector('tbody');body.innerHTML='';
+  for(let a=0;a<2;a++)for(let b=0;b<2;b++)for(let c=0;c<2;c++){
+    const actual=calculate(a,b,c).out, target=expected(a,b,c),tr=document.createElement('tr');
+    if(a===state.A&&b===state.B&&c===state.C)tr.className='current';
+    [a,b,c,actual,target].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td)});
+    body.appendChild(tr);
+  }
+}
+function show(message,kind=''){ $('result').textContent=message;$('result').className='result '+kind; }
+['A','B','C'].forEach(k=>$(k.toLowerCase()+'Toggle').addEventListener('click',()=>{state[k]=1-state[k];paint()}));
+['gate1','gate2'].forEach(id=>$(id).addEventListener('change',()=>{paint();show('Has canviat una porta. Prova el circuit amb diferents entrades.')})); 
+$('testBtn').addEventListener('click',()=>{
+  const {out}=calculate(state.A,state.B,state.C),target=expected(state.A,state.B,state.C);
+  if(out===target)show('Correcte per a aquesta combinació! La sortida coincideix amb el comportament esperat.','good');
+  else show('La sortida no és correcta per a aquesta combinació. Revisa la funció de cada porta i torna-ho a provar.','bad');
+});
+$('truthBtn').addEventListener('click',()=>{
+  let correct=0;
+  for(let a=0;a<2;a++)for(let b=0;b<2;b++)for(let c=0;c<2;c++)if(calculate(a,b,c).out===expected(a,b,c))correct++;
+  state.checked=correct;$('progressBar').style.width=(correct/8*100)+'%';$('progressText').textContent=correct+' de 8 combinacions verificades';
+  if(correct===8)show('Missió superada! Les 8 combinacions coincideixen amb la taula de veritat esperada. Has reconstruït el circuit correctament.','good');
+  else show('Encara no està verificat: '+correct+'/8 combinacions correctes. Ajusta les portes i torna a provar-les.','bad');
+});
+$('resetBtn').addEventListener('click',()=>{
+  state.A=state.B=state.C=0;$('gate1').value='OR';$('gate2').value='AND';
+  $('progressBar').style.width='0%';$('progressText').textContent='0 de 8 combinacions verificades';paint();
+  show('Circuit reiniciat. Objectiu: F = A AND (B OR C).');
+});
+paint();
+</script>
+</body>
+</html>
