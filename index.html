@@ -1,214 +1,106 @@
 <!doctype html>
 <html lang="ca">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Laboratori lògic · Reparació del sistema d'alarma</title>
 <style>
-:root{
-  --bg:#101820;--panel:#182630;--panel2:#203440;--ink:#eef5f7;--muted:#a9bdc6;
-  --line:#42606e;--cyan:#59d5d0;--yellow:#f4c95d;--red:#ff7777;--green:#80dfa1;
-}
-*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
-header{padding:24px clamp(16px,4vw,48px) 18px;border-bottom:1px solid #29404b;background:#14212a}
-.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
-h1{font-size:clamp(24px,4vw,36px);line-height:1.1;margin:7px 0}
-header p{color:var(--muted);max-width:760px;margin:8px 0 0}
-main{max-width:1180px;margin:auto;padding:22px clamp(14px,3vw,32px) 48px;display:grid;grid-template-columns:minmax(0,1.65fr) minmax(270px,.8fr);gap:18px}
-.panel{background:var(--panel);border:1px solid #2b4652;border-radius:16px;padding:18px;min-width:0}
-.panel h2{font-size:17px;margin:0 0 12px}.sub{color:var(--muted);font-size:13px;margin-top:-5px}
-.board{background:#13232c;border:1px solid #34515d;border-radius:13px;padding:14px;overflow:hidden}
-.board-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;color:var(--muted);font-size:12px}
-.live{display:flex;align-items:center;gap:7px}.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 12px #80dfa1}
-svg{display:block;width:100%;height:auto;min-height:250px}
-.wire{stroke:#587482;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.wire.active{stroke:var(--cyan);stroke-width:4}
-.node{fill:#13232c;stroke:#8da9b4;stroke-width:2}
-.gate{fill:#233d49;stroke:#75a4b4;stroke-width:2}
-.gate.bad{stroke:var(--red)} .gate.good{stroke:var(--green)}
-.svg-label{fill:#eaf3f5;font: bold 13px system-ui}.svg-small{fill:#a9bdc6;font:11px system-ui}
-.svg-state{fill:var(--yellow);font:bold 12px system-ui}
-.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
-.sensor{background:var(--panel2);border:1px solid #35515e;border-radius:11px;padding:10px}
-.sensor label{display:block;color:var(--muted);font-size:12px;margin-bottom:7px}
-.toggle{width:100%;border:1px solid #57717d;border-radius:8px;background:#172832;color:var(--ink);padding:8px;cursor:pointer;font-weight:800}
-.toggle.on{background:#174d4a;border-color:var(--cyan);color:#baf9f0}
-.gate-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.gate-controls label{font-size:12px;color:var(--muted);display:block;margin-bottom:5px}
-select,button{font:inherit}
-select{width:100%;background:#10212a;color:var(--ink);border:1px solid #4a6875;border-radius:8px;padding:9px}
-button.primary{background:var(--cyan);color:#102328;border:0;border-radius:9px;padding:10px 14px;font-weight:850;cursor:pointer}
-button.secondary{background:#263e49;color:var(--ink);border:1px solid #496572;border-radius:9px;padding:9px 12px;cursor:pointer}
-button:focus-visible,select:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
-.result{margin-top:12px;border-radius:10px;padding:11px 12px;background:#20343e;color:var(--muted);min-height:46px}
-.result.good{border:1px solid #438765;color:#b9f4ce;background:#16372e}
-.result.bad{border:1px solid #945454;color:#ffc1c1;background:#3a2427}
-.info-list{margin:0;padding-left:18px;color:var(--muted)}.info-list li{margin:7px 0}
-.gate-card{padding:11px;border:1px solid #34515d;border-radius:10px;background:#142630;margin:8px 0}
-.gate-card strong{color:var(--cyan)}.gate-card p{margin:4px 0 0;color:var(--muted);font-size:13px}
-.truth{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
-.truth th,.truth td{padding:7px 8px;text-align:center;border-bottom:1px solid #304954}
-.truth th{color:var(--muted);font-weight:700}.truth tr.current{background:#24404b}
-.truth td:last-child{font-weight:900;color:var(--yellow)}
-.progress{height:7px;background:#2c414b;border-radius:9px;overflow:hidden;margin:9px 0 14px}.progress span{display:block;height:100%;width:0;background:var(--cyan);transition:width .25s}
-.small{font-size:12px;color:var(--muted)}
-@media(max-width:850px){main{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr;gap:14px}}
-@media(max-width:560px){.side{display:block}.controls{gap:6px}.sensor{padding:8px}.gate-controls{grid-template-columns:1fr}svg{min-height:190px}}
-</style>
-</head>
+:root{--bg:#0d1720;--panel:#152631;--panel2:#1d3440;--ink:#edf5f7;--muted:#a8bdc6;--line:#3a5865;--cyan:#5bd8d0;--yellow:#f4c95d;--red:#ff8585;--green:#80dfa1}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:18px clamp(16px,3vw,42px);border-bottom:1px solid #29404b;background:#14212a;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}h1{font-size:clamp(22px,3vw,32px);line-height:1.1;margin:5px 0}header p{color:var(--muted);margin:5px 0 0;max-width:760px}.timer{position:fixed;top:12px;right:clamp(12px,3vw,42px);z-index:20;flex:none;background:#203944;border:1px solid #4d7884;border-radius:12px;padding:10px 15px;text-align:right;box-shadow:0 6px 22px #0005}.timer small{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.1em}.timer strong{font-size:23px;font-variant-numeric:tabular-nums;color:var(--yellow)}
+main{max-width:1600px;margin:auto;padding:18px clamp(12px,2vw,28px) 28px;display:grid;grid-template-columns:minmax(0,1.8fr) minmax(290px,.72fr);gap:16px}
+.panel{background:var(--panel);border:1px solid #2b4652;border-radius:15px;padding:16px;min-width:0}.panel h2{font-size:17px;margin:0 0 10px}.sub{color:var(--muted);font-size:13px;margin:0 0 12px}.board{background:#10212a;border:1px solid #34515d;border-radius:13px;padding:12px}
+.board-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}.board-head h2{margin:0}.board-top{color:var(--muted);font-size:11px;display:flex;gap:8px;align-items:center}.live-dot{width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block;box-shadow:0 0 10px var(--green)}
+button{font:inherit;cursor:pointer}.secondary{background:#263e49;color:var(--ink);border:1px solid #496572;border-radius:9px;padding:8px 12px}.secondary:hover{border-color:var(--cyan)}.reset{white-space:nowrap}
+#circuit{width:100%;height:auto;min-height:380px;display:block;background:radial-gradient(#29434d 1px,transparent 1px);background-size:18px 18px;border:1px solid #28434f;border-radius:10px;touch-action:none}
+.wire{stroke:#6e8994;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}.wire.live{stroke:var(--cyan);stroke-width:4}.wire.selected{stroke:var(--yellow);stroke-dasharray:7 5}
+.nodebox{fill:#213d49;stroke:#7195a3;stroke-width:2}.gatebox{fill:#284956;stroke:#81b4c1;stroke-width:2}.gatebox.correct{stroke:var(--green)}.pin{fill:var(--yellow);stroke:#10212a;stroke-width:2;cursor:crosshair}.pin:hover{r:9}.svglabel{fill:#eff8fa;font:bold 14px system-ui}.svgsmall{fill:#a8bdc6;font:11px system-ui}.svgvalue{fill:var(--yellow);font:bold 13px system-ui}.svgbutton{cursor:pointer}.svgbutton rect{fill:#1b4a49;stroke:var(--cyan);stroke-width:1.5}.svgbutton text{fill:#d7fffa;font:bold 12px system-ui;pointer-events:none}
+.inventory{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:12px;padding:10px;background:#172e39;border:1px solid #34515d;border-radius:10px}.inventory strong{font-size:12px;color:var(--muted);margin-right:4px}.part{display:flex;align-items:center;gap:7px;background:#203e4a;border:1px solid #52717c;border-radius:9px;padding:7px 10px;cursor:grab;user-select:none}.part:active{cursor:grabbing}.part b{color:var(--cyan)}.part small{color:var(--muted)}.part[draggable=true]:hover{border-color:var(--yellow)}.hintline{font-size:12px;color:var(--muted);margin:8px 2px 0}
+.side{display:flex;flex-direction:column;gap:14px}.mission{border-left:3px solid var(--yellow)}.objective{background:#203640;border:1px solid #3b5965;border-radius:10px;padding:11px;margin:9px 0}.objective strong{color:var(--cyan)}.objective p{margin:4px 0 0;font-size:15px}.info{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:13px}.info li{margin:4px 0}.truth{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}.truth th,.truth td{padding:6px 5px;text-align:center;border-bottom:1px solid #304954}.truth th{color:var(--muted)}.truth tr.current{background:#24404b}.truth td:last-child{font-weight:900;color:var(--yellow)}.truth tr.match td:last-child{color:var(--green)}
+.feedback{background:#20343e;color:var(--muted);border:1px solid #38535f;border-radius:10px;padding:11px;min-height:62px;font-size:13px}.feedback.good{border-color:#438765;color:#b9f4ce;background:#16372e}.feedback.bad{border-color:#945454;color:#ffc1c1;background:#3a2427}.stars{color:var(--yellow);font-size:20px;letter-spacing:3px}.progress{height:7px;background:#2c414b;border-radius:9px;overflow:hidden;margin:9px 0 5px}.progress span{display:block;height:100%;width:0;background:var(--cyan);transition:width .2s}
+details.wide{max-width:1544px;margin:0 auto 14px;width:calc(100% - clamp(24px,4vw,56px));background:var(--panel);border:1px solid #2b4652;border-radius:14px;overflow:hidden}details.wide>summary{cursor:pointer;list-style:none;padding:15px 18px;font-size:17px;font-weight:800;display:flex;justify-content:space-between;align-items:center}details.wide>summary::-webkit-details-marker{display:none}details.wide>summary:after{content:"＋";color:var(--cyan);font-size:20px}details.wide[open]>summary:after{content:"−"}.details-content{padding:0 18px 18px;border-top:1px solid #2b4652}.topic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:14px}.topic{background:#1b303a;border:1px solid #34515d;border-radius:10px;padding:12px}.topic.locked{opacity:.48}.topic h3{margin:0 0 5px;font-size:14px;color:var(--cyan)}.topic p{margin:0;color:var(--muted);font-size:12px}.topic .status{font-size:11px;color:var(--yellow);margin-top:8px}.library{margin-top:14px;border:1px solid #34515d;border-radius:11px;overflow:hidden}.library summary{padding:11px 13px;cursor:pointer;background:#1b303a;font-weight:700}.library-grid{padding:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}.gate-card{padding:10px;border:1px solid #34515d;border-radius:9px;background:#142630}.gate-card b{color:var(--cyan)}.gate-card p{margin:3px 0 0;color:var(--muted);font-size:12px}
+.economy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}.metric{background:#1b303a;border:1px solid #34515d;border-radius:10px;padding:12px}.metric small{color:var(--muted)}.metric strong{display:block;font-size:22px;color:var(--yellow)}.chartbox{background:#1b303a;border:1px solid #34515d;border-radius:10px;padding:12px;margin-top:12px}.chartbox h3{font-size:13px;margin:0 0 8px}.bars{height:110px;display:flex;align-items:end;gap:8px;border-bottom:1px solid #5b7781;padding:0 6px}.bar{flex:1;background:linear-gradient(#5bd8d0,#277f82);min-height:2px;border-radius:5px 5px 0 0;position:relative}.bar span{position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--muted)}.bar em{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--ink);font-style:normal}.legend{font-size:11px;color:var(--muted);margin-top:28px}
+@media(max-width:950px){main{grid-template-columns:1fr}.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.side .mission{grid-column:1/-1}}
+@media(max-width:600px){header{align-items:flex-start}.timer{padding:7px 10px}.timer strong{font-size:19px}.side{display:flex}.economy-grid{grid-template-columns:1fr}.board-head{align-items:flex-start}#circuit{min-height:300px}}
+</style></head>
 <body>
-<header>
-  <div class="eyebrow">Estructura i tecnologia de computadors · T04</div>
-  <h1>Repara el circuit de l’alarma</h1>
-  <p>El laboratori necessita una alarma que s’activi quan hi ha moviment i, a més, la porta o la finestra està oberta. Tria les portes lògiques, connecta la funció i comprova el circuit.</p>
-</header>
+<header><div><div class="eyebrow">Estructura i tecnologia dels computadors · T04</div><h1>Repara el circuit de l’alarma</h1><p>Construeix el circuit arrossegant portes a la placa i connectant-ne els terminals. La simulació i la verificació s’actualitzen automàticament.</p></div><div class="timer"><small>Temps de missió</small><strong id="timer">00:00</strong></div></header>
 <main>
 <section class="panel">
-  <h2>Placa de circuit</h2>
-  <p class="sub">Canvia les portes dels dos blocs i prova diferents combinacions dels sensors.</p>
-  <div class="board">
-    <div class="board-top"><span>PLACA · ALARMA_LAB_01</span><span class="live"><i class="dot"></i> SIMULADOR ACTIU</span></div>
-    <svg viewBox="0 0 760 310" role="img" aria-label="Esquema del circuit amb tres entrades, dues portes lògiques i una sortida d'alarma">
-      <path id="wireB" class="wire" d="M92 137 H190 V111 H278"/>
-      <path id="wireC" class="wire" d="M92 225 H190 V151 H278"/>
-      <path id="wireG1" class="wire" d="M390 131 H480 V105 H540"/>
-      <path id="wireA" class="wire" d="M92 49 H480 V155 H540"/>
-      <path id="wireOut" class="wire" d="M652 130 H698"/>
-      <circle class="node" cx="92" cy="49" r="6"/><circle class="node" cx="92" cy="137" r="6"/><circle class="node" cx="92" cy="225" r="6"/>
-      <rect x="14" y="29" width="78" height="40" rx="8" fill="#263e49" stroke="#688592"/>
-      <rect x="14" y="117" width="78" height="40" rx="8" fill="#263e49" stroke="#688592"/>
-      <rect x="14" y="205" width="78" height="40" rx="8" fill="#263e49" stroke="#688592"/>
-      <text x="53" y="54" text-anchor="middle" class="svg-label">A · MOV</text>
-      <text x="53" y="142" text-anchor="middle" class="svg-label">B · PORTA</text>
-      <text x="53" y="230" text-anchor="middle" class="svg-label">C · FINESTRA</text>
-      <rect id="gate1shape" class="gate" x="278" y="91" width="112" height="80" rx="15"/>
-      <text id="gate1name" x="334" y="125" text-anchor="middle" class="svg-label">OR</text>
-      <text x="334" y="145" text-anchor="middle" class="svg-small">PORTA 1</text>
-      <rect id="gate2shape" class="gate" x="540" y="91" width="112" height="80" rx="15"/>
-      <text id="gate2name" x="596" y="125" text-anchor="middle" class="svg-label">AND</text>
-      <text x="596" y="145" text-anchor="middle" class="svg-small">PORTA 2</text>
-      <circle id="alarm" cx="716" cy="130" r="17" fill="#4a3435" stroke="#ff7777" stroke-width="3"/>
-      <text x="716" y="166" text-anchor="middle" class="svg-small">ALARMA</text>
-      <text x="190" y="95" class="svg-small">B, C</text><text x="481" y="91" class="svg-small">A, G1</text>
-      <text id="aVal" x="53" y="17" text-anchor="middle" class="svg-state">0</text>
-      <text id="bVal" x="53" y="105" text-anchor="middle" class="svg-state">0</text>
-      <text id="cVal" x="53" y="193" text-anchor="middle" class="svg-state">0</text>
-      <text id="g1Val" x="334" y="190" text-anchor="middle" class="svg-state">G1 = 0</text>
-      <text id="outVal" x="716" y="204" text-anchor="middle" class="svg-state">SORTIDA = 0</text>
-    </svg>
-    <div class="controls">
-      <div class="sensor"><label for="aToggle">A · Moviment</label><button class="toggle" id="aToggle" aria-pressed="false">0 · INACTIU</button></div>
-      <div class="sensor"><label for="bToggle">B · Porta oberta</label><button class="toggle" id="bToggle" aria-pressed="false">0 · TANCADA</button></div>
-      <div class="sensor"><label for="cToggle">C · Finestra oberta</label><button class="toggle" id="cToggle" aria-pressed="false">0 · TANCADA</button></div>
-    </div>
-    <div class="gate-controls">
-      <div><label for="gate1">Porta 1 · combina B i C</label><select id="gate1"><option>OR</option><option>AND</option><option>NAND</option><option>NOR</option><option>XOR</option></select></div>
-      <div><label for="gate2">Porta 2 · combina A i G1</label><select id="gate2"><option>AND</option><option>OR</option><option>NAND</option><option>NOR</option><option>XOR</option></select></div>
-    </div>
-    <div class="actions">
-      <button class="primary" id="testBtn">Comprova el circuit</button>
-      <button class="secondary" id="truthBtn">Prova les 8 combinacions</button>
-      <button class="secondary" id="resetBtn">Reinicia</button>
-    </div>
-    <div id="result" class="result" aria-live="polite">Objectiu: F = A AND (B OR C). Configura les portes i comprova el comportament.</div>
+ <div class="board">
+  <div class="board-head"><h2>Placa del circuit</h2><button class="secondary reset" id="resetBtn">↺ Reiniciar</button></div>
+  <div class="board-top"><span>PLACA · ALARMA_LAB_01</span><span><i class="live-dot"></i> SIMULADOR ACTIU</span><span id="budgetLabel">Recursos: 8/8</span></div>
+  <svg id="circuit" viewBox="0 0 900 440" role="application" aria-label="Placa interactiva de construcció de circuits. Arrossega portes des de l'inventari i connecta terminals.">
+   <g id="wires"></g><g id="fixed"></g><g id="gates"></g><g id="overlay"></g>
+  </svg>
+  <div class="inventory" id="inventory"><strong>INVENTARI · ARROSSEGA A LA PLACA</strong>
+   <div class="part" draggable="true" data-gate="AND"><b>AND</b><small>×2 · cost 1</small></div>
+   <div class="part" draggable="true" data-gate="OR"><b>OR</b><small>×2 · cost 1</small></div>
+   <div class="part" draggable="true" data-gate="NOT"><b>NOT</b><small>×2 · cost 1</small></div>
+   <div class="part" draggable="true" data-gate="NAND"><b>NAND</b><small>×2 · cost 1</small></div>
+   <div class="part" draggable="true" data-gate="NOR"><b>NOR</b><small>×2 · cost 1</small></div>
+   <div class="part" draggable="true" data-gate="XOR"><b>XOR</b><small>×2 · cost 1</small></div>
   </div>
+  <div class="hintline">Connexions: fes clic en un terminal de sortida i després en un terminal d’entrada. Arrossega una porta per moure-la. Fes doble clic en una porta per retirar-la i recuperar el recurs.</div>
+ </div>
 </section>
 <aside class="side">
-  <section class="panel">
-    <h2>Objectiu de la missió</h2>
-    <p>Activa l’alarma només quan hi ha moviment i almenys un accés obert.</p>
-    <div class="gate-card"><strong>Funció esperada</strong><p>F = A · (B + C)</p></div>
-    <ul class="info-list">
-      <li><b>A</b>: sensor de moviment actiu.</li>
-      <li><b>B</b>: porta oberta.</li>
-      <li><b>C</b>: finestra oberta.</li>
-      <li><b>F</b>: sortida de l’alarma.</li>
-    </ul>
-    <div class="progress"><span id="progressBar"></span></div>
-    <div class="small" id="progressText">0 de 8 combinacions verificades</div>
-  </section>
-  <section class="panel">
-    <h2>Biblioteca de portes</h2>
-    <div class="gate-card"><strong>AND · I</strong><p>La sortida és 1 si totes les entrades són 1.</p></div>
-    <div class="gate-card"><strong>OR · O</strong><p>La sortida és 1 si almenys una entrada és 1.</p></div>
-    <div class="gate-card"><strong>NOT · NO</strong><p>Inverteix el valor: 0 → 1 i 1 → 0.</p></div>
-    <div class="gate-card"><strong>NAND / NOR</strong><p>Són les sortides negades d’AND i OR. Permeten implementar funcions només amb aquest tipus de porta.</p></div>
-    <div class="gate-card"><strong>XOR · O exclusiva</strong><p>La sortida és 1 quan les entrades són diferents.</p></div>
-  </section>
-  <section class="panel">
-    <h2>Taula de verificació</h2>
-    <p class="sub">Resultat actual del circuit davant de totes les entrades.</p>
-    <table class="truth" id="truthTable">
-      <thead><tr><th>A</th><th>B</th><th>C</th><th>F circuit</th><th>F obj.</th></tr></thead>
-      <tbody></tbody>
-    </table>
-  </section>
-</aside>
-</main>
+ <section class="panel mission"><h2>Objectiu de la missió</h2><p>Activa l’alarma només quan hi ha moviment i almenys un accés obert.</p><div class="objective"><strong>Funció objectiu</strong><p>F = A · (B + C)</p></div><ul class="info"><li><b>A</b>: sensor de moviment actiu.</li><li><b>B</b>: porta oberta.</li><li><b>C</b>: finestra oberta.</li><li><b>F</b>: sortida de l’alarma.</li></ul></section>
+ <section class="panel"><h2>Taula de verificació</h2><p class="sub">Es recalcula en cada canvi del circuit.</p><table class="truth" id="truthTable"><thead><tr><th>A</th><th>B</th><th>C</th><th>F circuit</th><th>F obj.</th></tr></thead><tbody></tbody></table><div class="progress"><span id="progressBar"></span></div><div class="sub" id="progressText">0 de 8 combinacions correctes</div></section>
+ <section class="panel"><h2>Feedback de resolució</h2><div id="result" class="feedback">Construeix la funció objectiu connectant els sensors, les portes i la sortida. El feedback apareixerà aquí automàticament.</div><div class="stars" id="stars">☆☆☆</div><div class="sub" id="scoreText">Encara no hi ha cap solució verificada.</div></section>
+</aside></main>
+<details class="wide" id="temari"><summary>Temari <span class="sub">Desbloqueig progressiu segons el temps de missió</span></summary><div class="details-content"><div class="topic-grid" id="topics"></div><details class="library"><summary>Biblioteca de portes lògiques</summary><div class="library-grid">
+ <div class="gate-card"><b>AND · I</b><p>La sortida és 1 si totes les entrades són 1.</p></div><div class="gate-card"><b>OR · O</b><p>La sortida és 1 si almenys una entrada és 1.</p></div><div class="gate-card"><b>NOT · NO</b><p>Inverteix el valor: 0 → 1 i 1 → 0.</p></div><div class="gate-card"><b>NAND</b><p>Negació de l’operació AND.</p></div><div class="gate-card"><b>NOR</b><p>Negació de l’operació OR.</p></div><div class="gate-card"><b>XOR · O exclusiva</b><p>La sortida és 1 quan les entrades són diferents.</p></div>
+</div></details></div></details>
+<details class="wide"><summary>Laboratori de debug <span class="sub">Economia de recursos i evolució de la partida</span></summary><div class="details-content">
+ <div class="economy-grid"><div class="metric"><small>Recursos disponibles</small><strong id="resourceMetric">8</strong></div><div class="metric"><small>Portes col·locades</small><strong id="gateMetric">0</strong></div><div class="metric"><small>Estrelles actuals</small><strong id="starMetric">0 / 3</strong></div></div>
+ <div class="chartbox"><h3>Consum de recursos · inventari i portes a placa</h3><div class="bars" id="resourceChart"></div><div class="legend">Cada porta col·locada consumeix una unitat. En retirar-la, es recupera al rebost.</div></div>
+ <div class="chartbox"><h3>Activitat de la missió · canvis al circuit</h3><div class="bars" id="activityChart"></div><div class="legend">Mostra les últimes accions de construcció, connexió i modificació.</div></div>
+ <p class="sub">Economia implementada segons el disseny: l’inventari inicial és la font de components; col·locar portes és el consum; retirar-les recupera recursos. La qualitat de la solució es tradueix en 0–3 estrelles.</p>
+</div></details>
 <script>
-const state={A:0,B:0,C:0,checked:0};
+const NS='http://www.w3.org/2000/svg', svg=document.getElementById('circuit');
+const state={nodes:[],wires:[],next:1,resources:8,initial:8,selected:null,elapsed:0,actions:[],correct:0,started:Date.now()};
+const inputs=[{id:'A',x:75,y:105,label:'A · MOV'},{id:'B',x:75,y:220,label:'B · PORTA'},{id:'C',x:75,y:335,label:'C · FINESTRA'}];
+const output={id:'OUT',x:820,y:220};
+const inventory={AND:2,OR:2,NOT:2,NAND:2,NOR:2,XOR:2};
 const $=id=>document.getElementById(id);
-function gate(type,x,y){
-  switch(type){
-    case 'AND': return x&y;
-    case 'OR': return x|y;
-    case 'NAND': return 1-(x&y);
-    case 'NOR': return 1-(x|y);
-    case 'XOR': return x^y;
-    default:return 0;
-  }
+function el(tag,attrs={},parent){const e=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));if(parent)parent.appendChild(e);return e}
+function text(parent,x,y,str,cls='svglabel',anchor='middle'){const t=el('text',{x,y,'text-anchor':anchor,class:cls},parent);t.textContent=str;return t}
+function inputVal(id,a,b,c){return ({A:a,B:b,C:c})[id]}
+function op(type,vals){let a=vals[0]||0,b=vals[1]||0;switch(type){case'AND':return vals.length===1?a:(a&b);case'OR':return vals.length===1?a:(a|b);case'NAND':return 1-(a&b);case'NOR':return 1-(a|b);case'XOR':return a^b;case'NOT':return 1-a;default:return 0}}
+function getPinPos(node,pin){if(node.fixed==='input')return{x:node.x+47,y:node.y};if(node.fixed==='output')return{x:node.x-47,y:node.y};return pin==='out'?{x:node.x+55,y:node.y}:{x:node.x-55,y:node.y+(node.type==='NOT'?0:(pin==='in1'?-17:17))}}
+function getNode(id){return inputs.find(n=>n.id===id)|| (id==='OUT'?output:state.nodes.find(n=>n.id===id))}
+function nodeValue(id,vals,visiting=new Set()){if(id in vals)return vals[id];let n=getNode(id);if(!n||n.fixed==='output'||visiting.has(id))return 0;visiting.add(id);let ins=n.type==='NOT'?['in1']:['in1','in2'];let v=ins.map(p=>{let w=state.wires.find(w=>w.to===id&&w.pin===p);return w?nodeValue(w.from,vals,visiting):0});visiting.delete(id);return op(n.type,v)}
+function circuitOut(a,b,c){let vals={A:a,B:b,C:c};let outWire=state.wires.find(w=>w.to==='OUT');return outWire?nodeValue(outWire.from,vals):0}
+function expected(a,b,c){return a&(b|c)}
+function render(){
+ $('fixed').innerHTML='';$('gates').innerHTML='';$('wires').innerHTML='';$('overlay').innerHTML='';
+ const wireLayer=$('wires');
+ state.wires.forEach((w,i)=>{let from=getNode(w.from),to=getNode(w.to);if(!from||!to)return;let p1=getPinPos(from,'out'),p2=getPinPos(to,w.pin);let mid=(p1.x+p2.x)/2;let d=`M${p1.x} ${p1.y} H${mid} V${p2.y} H${p2.x}`;el('path',{d,class:'wire'+(state.selected===i?' selected':'')},wireLayer).addEventListener('click',()=>{state.wires.splice(i,1);state.selected=null;changed('Has eliminat una connexió.');});});
+ inputs.forEach(n=>{let g=el('g',{},$('fixed'));el('rect',{x:n.x-47,y:n.y-24,width:94,height:48,rx:9,class:'nodebox'},g);text(g,n.x,n.y-3,n.label,'svglabel');let v=state.inputState?.[n.id]||0;text(g,n.x,n.y+15,`BIT ${v}`,'svgvalue');let toggle=el('g',{class:'svgbutton'},g);el('rect',{x:n.x-32,y:n.y+29,width:64,height:23,rx:6},toggle);text(toggle,n.x,n.y+45,v?'1 · ON':'0 · OFF','svgsmall');toggle.addEventListener('click',()=>{state.inputState=state.inputState||{A:0,B:0,C:0};state.inputState[n.id]=1-v;changed(`Entrada ${n.id} modificada a ${1-v}.`)});let pin=el('circle',{cx:n.x+47,cy:n.y,r:7,class:'pin','data-from':n.id},g);pin.addEventListener('click',()=>selectSource(n.id));});
+ let og=el('g',{},$('fixed'));el('rect',{x:output.x-47,y:output.y-27,width:94,height:54,rx:10,class:'nodebox'},og);text(og,output.x,output.y-4,'ALARMA','svglabel');text(og,output.x,output.y+16,'SORTIDA F','svgsmall');el('circle',{cx:output.x-47,cy:output.y,r:7,class:'pin','data-to':'OUT'},og).addEventListener('click',()=>selectTarget('OUT','in1'));
+ state.nodes.forEach(n=>{let g=el('g',{class:'gate-node','data-id':n.id},$('gates'));let rect=el('rect',{x:n.x-55,y:n.y-34,width:110,height:68,rx:12,class:'gatebox'},g);text(g,n.x,n.y-4,n.type,'svglabel');text(g,n.x,n.y+17,n.id,'svgsmall');let ins=n.type==='NOT'?['in1']:['in1','in2'];ins.forEach((p,i)=>{let y=n.y+(ins.length===1?0:(i===0?-17:17));el('circle',{cx:n.x-55,cy:y,r:7,class:'pin'},g).addEventListener('click',()=>selectTarget(n.id,p));});el('circle',{cx:n.x+55,cy:n.y,r:7,class:'pin'},g).addEventListener('click',()=>selectSource(n.id));g.addEventListener('pointerdown',e=>startMove(e,n));g.addEventListener('dblclick',()=>removeGate(n.id));});
+ $('budgetLabel').textContent=`Recursos: ${state.resources}/${state.initial}`;$('resourceMetric').textContent=state.resources;$('gateMetric').textContent=state.nodes.length;
+ renderTable();renderEconomy();
 }
-function calculate(a,b,c){
-  const g1=gate($('gate1').value,b,c);
-  const out=gate($('gate2').value,a,g1);
-  return {g1,out};
-}
-function expected(a,b,c){return a & (b|c)}
-function paint(){
-  ['A','B','C'].forEach(k=>{
-    const btn=$(k.toLowerCase()+'Toggle'), labels={A:['0 · INACTIU','1 · MOVIMENT'],B:['0 · TANCADA','1 · OBERTA'],C:['0 · TANCADA','1 · OBERTA']};
-    btn.textContent=labels[k][state[k]];btn.classList.toggle('on',!!state[k]);btn.setAttribute('aria-pressed',String(!!state[k]));
-    $(k.toLowerCase()+'Val').textContent=state[k];
-  });
-  const {g1,out}=calculate(state.A,state.B,state.C);
-  $('gate1name').textContent=$('gate1').value;$('gate2name').textContent=$('gate2').value;
-  $('g1Val').textContent='G1 = '+g1;$('outVal').textContent='SORTIDA = '+out;
-  $('alarm').setAttribute('fill',out?'#f4c95d':'#4a3435');
-  $('alarm').setAttribute('stroke',out?'#f4c95d':'#ff7777');
-  ['wireA','wireB','wireC','wireG1','wireOut'].forEach(id=>$(id).classList.toggle('active',!!out));
-  renderTable();
-}
-function renderTable(){
-  const body=$('truthTable').querySelector('tbody');body.innerHTML='';
-  for(let a=0;a<2;a++)for(let b=0;b<2;b++)for(let c=0;c<2;c++){
-    const actual=calculate(a,b,c).out, target=expected(a,b,c),tr=document.createElement('tr');
-    if(a===state.A&&b===state.B&&c===state.C)tr.className='current';
-    [a,b,c,actual,target].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td)});
-    body.appendChild(tr);
-  }
-}
-function show(message,kind=''){ $('result').textContent=message;$('result').className='result '+kind; }
-['A','B','C'].forEach(k=>$(k.toLowerCase()+'Toggle').addEventListener('click',()=>{state[k]=1-state[k];paint()}));
-['gate1','gate2'].forEach(id=>$(id).addEventListener('change',()=>{paint();show('Has canviat una porta. Prova el circuit amb diferents entrades.')})); 
-$('testBtn').addEventListener('click',()=>{
-  const {out}=calculate(state.A,state.B,state.C),target=expected(state.A,state.B,state.C);
-  if(out===target)show('Correcte per a aquesta combinació! La sortida coincideix amb el comportament esperat.','good');
-  else show('La sortida no és correcta per a aquesta combinació. Revisa la funció de cada porta i torna-ho a provar.','bad');
-});
-$('truthBtn').addEventListener('click',()=>{
-  let correct=0;
-  for(let a=0;a<2;a++)for(let b=0;b<2;b++)for(let c=0;c<2;c++)if(calculate(a,b,c).out===expected(a,b,c))correct++;
-  state.checked=correct;$('progressBar').style.width=(correct/8*100)+'%';$('progressText').textContent=correct+' de 8 combinacions verificades';
-  if(correct===8)show('Missió superada! Les 8 combinacions coincideixen amb la taula de veritat esperada. Has reconstruït el circuit correctament.','good');
-  else show('Encara no està verificat: '+correct+'/8 combinacions correctes. Ajusta les portes i torna a provar-les.','bad');
-});
-$('resetBtn').addEventListener('click',()=>{
-  state.A=state.B=state.C=0;$('gate1').value='OR';$('gate2').value='AND';
-  $('progressBar').style.width='0%';$('progressText').textContent='0 de 8 combinacions verificades';paint();
-  show('Circuit reiniciat. Objectiu: F = A AND (B OR C).');
-});
-paint();
-</script>
-</body>
-</html>
+function selectSource(id){state.selected={from:id};$('result').textContent=`Sortida ${id} seleccionada. Ara tria un terminal d’entrada.`;renderSelection()}
+function selectTarget(id,pin){if(!state.selected){$('result').textContent='Selecciona primer un terminal de sortida.';return}if(state.selected.from===id){state.selected=null;render();return}state.wires=state.wires.filter(w=>!(w.to===id&&w.pin===pin));state.wires.push({from:state.selected.from,to:id,pin});state.selected=null;changed('Connexió creada. La simulació s’ha actualitzat.')}
+function renderSelection(){render()}
+function startMove(e,n){if(e.target.classList.contains('pin'))return;e.preventDefault();let p=point(e);let dx=p.x-n.x,dy=p.y-n.y;function move(ev){let q=point(ev);n.x=Math.max(150,Math.min(750,q.x-dx));n.y=Math.max(55,Math.min(390,q.y-dy));render()}function up(){svg.removeEventListener('pointermove',move);svg.removeEventListener('pointerup',up);changed('Porta moguda a la placa.')}svg.addEventListener('pointermove',move);svg.addEventListener('pointerup',up,{once:true})}
+function point(e){let r=svg.getBoundingClientRect();return{x:(e.clientX-r.left)*900/r.width,y:(e.clientY-r.top)*440/r.height}}
+function addGate(type,x=450,y=220){if(state.resources<=0||inventory[type]<=0){$('result').textContent='No queden unitats d’aquest component a l’inventari.';return}let n={id:'G'+state.next++,type,x,y};state.nodes.push(n);state.resources--;inventory[type]--;changed(`Porta ${type} incorporada a la placa.`)}
+function removeGate(id){let n=state.nodes.find(n=>n.id===id);if(!n)return;state.nodes=state.nodes.filter(n=>n.id!==id);state.wires=state.wires.filter(w=>w.from!==id&&w.to!==id);state.resources++;inventory[n.type]++;changed(`Porta ${n.type} retirada. Recurs recuperat.`)}
+$('inventory').querySelectorAll('.part').forEach(p=>{p.addEventListener('dragstart',e=>e.dataTransfer.setData('text/plain',p.dataset.gate));});
+svg.addEventListener('dragover',e=>e.preventDefault());svg.addEventListener('drop',e=>{e.preventDefault();let type=e.dataTransfer.getData('text/plain');if(type){let p=point(e);addGate(type,p.x,p.y)}});
+function changed(msg){state.actions.push(msg);if(state.actions.length>8)state.actions.shift();render();evaluate(msg);updateTimer()}
+function renderTable(){let body=$('truthTable').querySelector('tbody');body.innerHTML='';let correct=0;for(let a=0;a<2;a++)for(let b=0;b<2;b++)for(let c=0;c<2;c++){let actual=circuitOut(a,b,c),target=expected(a,b,c),tr=document.createElement('tr');if(a===(state.inputState?.A||0)&&b===(state.inputState?.B||0)&&c===(state.inputState?.C||0))tr.classList.add('current');if(actual===target){correct++;tr.classList.add('match')}[a,b,c,actual,target].forEach(v=>{let td=document.createElement('td');td.textContent=v;tr.appendChild(td)});body.appendChild(tr)}state.correct=correct;$('progressBar').style.width=(correct/8*100)+'%';$('progressText').textContent=`${correct} de 8 combinacions correctes`}
+function evaluate(msg=''){let c=state.correct,n=state.nodes.length,stars=0;let wired=state.wires.length>0;if(c===8&&wired){stars=n<=2?3:n<=3?2:1;$('result').className='feedback good';$('result').textContent='Missió superada! Les 8 combinacions coincideixen amb la funció objectiu. '+(n<=2?'Has trobat una solució òptima.':'El circuit funciona; encara pots optimitzar el nombre de portes.')}else{$('result').className='feedback '+(wired?'bad':'');$('result').textContent=msg+(wired?` Verificació automàtica: ${c}/8 combinacions correctes. Revisa les connexions o les portes.`:' Encara no hi ha cap connexió completa amb la sortida.')} $('stars').textContent='★'.repeat(stars)+'☆'.repeat(3-stars);$('scoreText').textContent=stars?`${stars} estrella/es · ${n} portes utilitzades · ${c}/8 combinacions correctes`:`${c}/8 combinacions correctes · ${n} portes utilitzades`;$('starMetric').textContent=stars+' / 3'}
+function renderEconomy(){let chart=$('resourceChart');chart.innerHTML='';let used=state.initial-state.resources;[['Inventari',state.resources],['A placa',used]].forEach(([label,v])=>{let b=document.createElement('div');b.className='bar';b.style.height=(v/state.initial*100)+'%';let em=document.createElement('em');em.textContent=v;b.appendChild(em);let s=document.createElement('span');s.textContent=label;b.appendChild(s);chart.appendChild(b)});let ac=$('activityChart');ac.innerHTML='';let actions=state.actions.slice(-6);if(!actions.length)actions=['Inici'];actions.forEach((a,i)=>{let b=document.createElement('div');b.className='bar';b.style.height=(35+i*10)+'%';let em=document.createElement('em');em.textContent=i+1;b.appendChild(em);let s=document.createElement('span');s.textContent=['Inici','Acció'][i===0?0:1];b.appendChild(s);ac.appendChild(b)})}
+function updateTimer(){state.elapsed=Math.floor((Date.now()-state.started)/1000);let m=String(Math.floor(state.elapsed/60)).padStart(2,'0'),s=String(state.elapsed%60).padStart(2,'0');$('timer').textContent=m+':'+s;unlockTopics()}
+const topics=[['T01','Àlgebra de Boole','Definició d’àlgebra de Boole i postulats de Huntington.',0],['T02','Funcions lògiques i taules de veritat','Operacions NOT, AND i OR. Taules de veritat.',30],['T03','Formes estàndard i canòniques','Mintermes, maxtermes, SOP i POS.',60],['T04','Portes lògiques i suficiència funcional','Portes NOT, AND, OR, NAND i NOR.',90],['T05','Simplificació de funcions lògiques','Mapes de Karnaugh i agrupació de cel·les adjacents.',150],['T06','Anàlisi i disseny de circuits combinacionals','Obtenció i anàlisi de circuits a partir de funcions.',210],['T07','Blocs aritmètics: sumadors','Funcionament i disseny de circuits sumadors.',300],['T08','Comparadors','Comparació de nombres binaris.',390],['T09','Codificadors i descodificadors','Transformació entre representacions binàries.',480],['T10','Multiplexors i demultiplexors','Selecció i distribució de dades.',570],['T11','Unitats aritmètiques i lògiques (ALU)','Operacions aritmètiques i lògiques integrades.',660]];
+function unlockTopics(){let host=$('topics');if(host.dataset.ready){refreshTopics();return}host.dataset.ready='1';topics.forEach(([id,name,desc,time])=>{let d=document.createElement('article');d.className='topic';d.dataset.time=time;d.innerHTML=`<h3>${id} · ${name}</h3><p>${desc}</p><div class="status"></div>`;host.appendChild(d)});refreshTopics()}
+function refreshTopics(){document.querySelectorAll('.topic').forEach(t=>{let unlocked=state.elapsed>=Number(t.dataset.time);t.classList.toggle('locked',!unlocked);t.querySelector('.status').textContent=unlocked?'✓ Desbloquejat':'🔒 Disponible en '+Math.max(0,Number(t.dataset.time)-state.elapsed)+' s'})}
+$('resetBtn').addEventListener('click',()=>{state.nodes=[];state.wires=[];state.resources=8;state.next=1;state.selected=null;state.inputState={A:0,B:0,C:0};Object.keys(inventory).forEach(k=>inventory[k]=2);state.actions=[];changed('Placa reiniciada. Arrossega portes de l’inventari per començar.')});
+state.inputState={A:0,B:0,C:0};unlockTopics();render();evaluate();setInterval(updateTimer,1000);
+</script></body></html>
